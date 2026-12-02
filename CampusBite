@@ -1,0 +1,58 @@
+import java.util.*;
+
+class CampusBite {
+
+    static String[] food = {"Burger", "Pizza", "Biryani"};
+    static int[] price = {60, 100, 120};
+    static HashMap<String, Integer> orders = new HashMap<>();
+    static int sales = 0;
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n1. View Menu");
+            System.out.println("2. Place Order");
+            System.out.println("3. View Analytics");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    for (int i = 0; i < food.length; i++)
+                        System.out.println((i + 1) + ". " + food[i] + " Rs." + price[i]);
+                    break;
+
+                case 2:
+                    System.out.print("Enter food number: ");
+                    int n = sc.nextInt();
+
+                    if (n >= 1 && n <= food.length) {
+                        sales += price[n - 1];
+                        orders.put(food[n - 1],
+                            orders.getOrDefault(food[n - 1], 0) + 1);
+                        System.out.println("Bill: Rs." + price[n - 1]);
+                    } else {
+                        System.out.println("Invalid choice!");
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("Orders: " + orders);
+                    System.out.println("Total Sales: Rs." + sales);
+                    break;
+
+                case 4:
+                    System.out.println("Thank you!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
